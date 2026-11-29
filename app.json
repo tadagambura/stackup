@@ -10,7 +10,9 @@
     "ios": {
       "bundleIdentifier": "com.kaoticchainz.stackup",
       "supportsTablet": true,
-      "config": { "usesNonExemptEncryption": false }
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.kaoticchainz.stackup",
@@ -20,7 +22,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1
     },
     "web": {
       "output": "single",
@@ -35,10 +38,25 @@
       "expo-font",
       [
         "expo-splash-screen",
-        { "backgroundColor": "#151412", "image": "./assets/images/splash-icon.png", "imageWidth": 120, "dark": { "backgroundColor": "#151412" } }
+        {
+          "backgroundColor": "#151412",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120,
+          "dark": {
+            "backgroundColor": "#151412"
+          }
+        }
       ],
-      ["expo-notifications", { "color": "#0B6E4F" }]
+      [
+        "expo-notifications",
+        {
+          "color": "#0B6E4F"
+        }
+      ]
     ],
-    "experiments": { "typedRoutes": false, "reactCompiler": true }
+    "experiments": {
+      "typedRoutes": false,
+      "reactCompiler": true
+    }
   }
 }
