@@ -4,6 +4,7 @@ import { AdBanner } from '@/kit/ads';
 import { usePremium } from '@/kit/premium';
 import { formatGBP } from '@/kit/money';
 import { PaywallSheet } from '@/kit/Paywall';
+import { spoken } from '@/kit/spoken';
 import { Button, Card, EmptyState, H1, Muted, ProgressBar, Row, Screen, Section, Stack, Strong } from '@/kit/ui';
 import { goal, isComplete, progress, saved, TEMPLATES } from '@/domain/challenges';
 import { CoinStack } from '@/components/Coins';
@@ -35,7 +36,7 @@ export default function Stacks() {
           <Section title="Active">
             {active.length === 0 ? <Muted>Nothing active. Ready for the next one?</Muted> : null}
             {active.map((c) => (
-              <Card key={c.id} onPress={() => router.push(`/challenge/${c.id}`)} testID={`stack-${c.id}`} accessibilityLabel={`${c.name}, ${Math.round(progress(c) * 100)} percent`}>
+              <Card key={c.id} onPress={() => router.push(`/challenge/${c.id}`)} testID={`stack-${c.id}`} accessibilityLabel={spoken(c.name, c.kind === 'nospend' ? `${Math.round(progress(c) * 100)}% of weekends kept` : `${formatGBP(saved(c), { whole: true })} of ${formatGBP(goal(c), { whole: true })}`, c.kind !== 'nospend' && `${Math.round(progress(c) * 100)}%`)}>
                 <Row gap={14}>
                   <CoinStack progress={progress(c)} size={56} />
                   <Stack gap={6} style={{ flex: 1 }}>

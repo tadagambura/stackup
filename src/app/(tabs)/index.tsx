@@ -4,6 +4,7 @@ import { formatDay, todayKey } from '@/kit/dates';
 import { MoneyField } from '@/kit/inputs';
 import { formatGBP, type Pence } from '@/kit/money';
 import { computeStreak } from '@/kit/streak';
+import { spoken } from '@/kit/spoken';
 import { Body, Button, Card, H1, Label, Muted, ProgressBar, Row, Screen, Sheet, Stack, Strong } from '@/kit/ui';
 import { goal, isComplete, nextSlot, progress, saved, slotLabel, type Challenge } from '@/domain/challenges';
 import { lessonForDay } from '@/domain/lessons';
@@ -93,6 +94,8 @@ export default function Today() {
   const answered = learn.answers[today];
   const streak = computeStreak({ done: Object.keys(learn.answers), start: learn.firstDay ?? today, today });
 
+  const lessonLabel = answered ? "Today's lesson: done" : "Today's 60-second lesson";
+  const lessonLine = answered ? `${answered.correct ? 'Nailed it.' : 'Learned something.'} Back tomorrow for the next one. ${streak.current > 1 ? `${streak.current}-day learning streak.` : ''}` : `${lesson.topic} · tap to learn and take the quiz`;
   return (
     <Screen testID="today">
       <Stack gap={2}>
@@ -120,10 +123,10 @@ export default function Today() {
         </Card>
       )}
 
-      <Card onPress={() => router.push('/learn')} testID="today-lesson" accessibilityLabel={`Today's lesson: ${lesson.title}`}>
-        <Label>{answered ? "Today's lesson: done" : "Today's 60-second lesson"}</Label>
+      <Card onPress={() => router.push('/learn')} testID="today-lesson" accessibilityLabel={spoken(lessonLabel, lesson.title, lessonLine)}>
+        <Label>{lessonLabel}</Label>
         <Strong>{lesson.title}</Strong>
-        <Muted>{answered ? `${answered.correct ? 'Nailed it.' : 'Learned something.'} Back tomorrow for the next one. ${streak.current > 1 ? `${streak.current}-day learning streak.` : ''}` : `${lesson.topic} · tap to learn and take the quiz`}</Muted>
+        <Muted>{lessonLine}</Muted>
       </Card>
       <ArcadeEntry />
     </Screen>

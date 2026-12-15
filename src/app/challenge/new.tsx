@@ -4,6 +4,7 @@ import { track } from '@/kit/analytics';
 import { addDays, diffDays, todayKey, weekday, type DayKey } from '@/kit/dates';
 import { DateStepper, MoneyField } from '@/kit/inputs';
 import { formatGBP, type Pence } from '@/kit/money';
+import { spoken } from '@/kit/spoken';
 import { Body, Button, Card, Chip, H2, Muted, Row, Screen, Stack, Strong, Toggle } from '@/kit/ui';
 import { goal, TEMPLATES, type Challenge, type ChallengeKind } from '@/domain/challenges';
 import { useChallenges } from '@/state/stores';
@@ -56,7 +57,7 @@ export default function NewChallenge() {
       <Screen edges={[]} testID="new-challenge">
         <Body>Pick a challenge. You can run it at your own pace, and nothing bad happens if you fall behind.</Body>
         {TEMPLATES.map((x) => (
-          <Card key={x.kind} onPress={() => setKind(x.kind)} testID={`template-${x.kind}`} accessibilityLabel={`${x.name}. ${x.blurb}`}>
+          <Card key={x.kind} onPress={() => setKind(x.kind)} testID={`template-${x.kind}`} accessibilityLabel={spoken(x.name, x.blurb)}>
             <Row gap={12} style={{ alignItems: 'flex-start' }}>
               <Body style={{ fontSize: 30, lineHeight: 40 }}>{x.emoji}</Body>
               <Stack gap={4} style={{ flex: 1 }}>
