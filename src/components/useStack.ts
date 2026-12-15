@@ -35,7 +35,7 @@ export function useStack() {
     const crossed = MILESTONES.find((m) => before < m && progress(after) >= m);
     if (crossed) {
       track('milestone_reached', { kind: c.kind, milestone: crossed });
-      celebrate({ scene: 'milestone', emoji: '🪙', title: `${Math.round(crossed * 100)}% stacked`, body: 'Coins clink onto the stack. Keep going.' });
+      celebrate({ scene: 'milestone', emoji: '💰', title: `${Math.round(crossed * 100)}% stacked`, body: 'Coins clink onto the stack. Keep going.' });
     }
     const what = slot != null ? `${slotLabel(c, slot)}: ` : '';
     toast(amount > 0 ? `${what}${formatGBP(amount, { whole: true })} stacked.` : `${what}kept spend-free.`, {

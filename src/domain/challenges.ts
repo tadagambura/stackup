@@ -29,7 +29,7 @@ export const TEMPLATES: Template[] = [
   { kind: 'week52', name: '52-week challenge', emoji: '📅', blurb: 'Save £1 in week 1, £2 in week 2… up to £52. £1,378 by the end of the year.', defaults: { unit: 100 } },
   { kind: 'target', name: '£1,000 in 90 days', emoji: '🎯', blurb: 'Stack any amount, any day. We show the pace that gets you there.', defaults: { goal: 100_000, days: 90 } },
   { kind: 'envelopes', name: '100 envelopes', emoji: '✉️', blurb: 'Open a random envelope from 1 to 100 and save that many pounds. £5,050 in total.', defaults: { unit: 100 } },
-  { kind: 'daily', name: '£5 a day', emoji: '🪙', blurb: 'Five pounds a day for 100 days. £500, one tap at a time.', defaults: { perDay: 500, days: 100 } },
+  { kind: 'daily', name: '£5 a day', emoji: '💷', blurb: 'Five pounds a day for 100 days. £500, one tap at a time.', defaults: { perDay: 500, days: 100 } },
   { kind: 'nospend', name: 'No-spend weekends', emoji: '🛋️', blurb: 'Keep 8 weekends spend-free and stack what you would have spent.', defaults: { weekends: 8 } },
 ];
 
