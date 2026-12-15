@@ -8,7 +8,7 @@ test('screens', async ({ page }) => {
   test.skip(!process.env.SCREENS, 'set SCREENS=1 to capture');
   await page.goto('/');
   await page.screenshot({ path: out('1-intro') });
-  for (let i = 0; i < 3; i++) await page.getByTestId('intro-next').click();
+  await page.getByTestId('intro-skip').click();
   await page.getByTestId('safe-setup-go').click();
   await page.getByTestId('bill-name').fill('Phone');
   await page.getByTestId('bill-amount').fill('22');

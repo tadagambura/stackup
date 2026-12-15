@@ -26,7 +26,7 @@ export function SafeCard() {
       <Card testID="safe-setup">
         <Label>Safe to spend</Label>
         <Strong>{"Find out what's safe to spend until payday"}</Strong>
-        <Muted>Add your payday and regular bills. Takes about a minute, and nothing leaves your phone.</Muted>
+        <Muted>Add your payday and regular bills. Takes about a minute, and we never see your numbers.</Muted>
         <Button title="Set up payday" icon="calendar-outline" onPress={() => router.push('/money')} testID="safe-setup-go" />
       </Card>
     );
@@ -50,7 +50,7 @@ export function SafeCard() {
         </>
       ) : r.safeTotal > 0 ? (
         <>
-          <Text testID="safe-per-day" style={{ fontFamily: font.display, fontSize: 48, color: c.primary }} maxFontSizeMultiplier={1.3}>
+          <Text testID="safe-per-day" style={{ fontFamily: font.display, fontSize: 48, color: c.link }} maxFontSizeMultiplier={1.3}>
             {formatGBP(r.perDay)}
           </Text>
           <Muted>{`${formatGBP(r.safeTotal)} safe until payday, after ${formatGBP(r.billsTotal)} of bills due before then.`}</Muted>
