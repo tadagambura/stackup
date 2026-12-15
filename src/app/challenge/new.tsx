@@ -58,7 +58,7 @@ export default function NewChallenge() {
         {TEMPLATES.map((x) => (
           <Card key={x.kind} onPress={() => setKind(x.kind)} testID={`template-${x.kind}`} accessibilityLabel={`${x.name}. ${x.blurb}`}>
             <Row gap={12} style={{ alignItems: 'flex-start' }}>
-              <Body style={{ fontSize: 30 }}>{x.emoji}</Body>
+              <Body style={{ fontSize: 30, lineHeight: 40 }}>{x.emoji}</Body>
               <Stack gap={4} style={{ flex: 1 }}>
                 <Strong>{x.name}</Strong>
                 <Muted>{x.blurb}</Muted>
@@ -88,7 +88,7 @@ export default function NewChallenge() {
       }
     >
       <Row gap={10}>
-        <Body style={{ fontSize: 30 }}>{t!.emoji}</Body>
+        <Body style={{ fontSize: 30, lineHeight: 40 }}>{t!.emoji}</Body>
         <H2>{t!.name}</H2>
       </Row>
       <Muted>{t!.blurb}</Muted>

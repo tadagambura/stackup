@@ -106,7 +106,7 @@ export default function ChallengeScreen() {
         <Card>
           {envelope ? (
             <>
-              <Body center style={{ fontSize: 44 }}>✉️</Body>
+              <Body center style={{ fontSize: 44, lineHeight: 58 }}>✉️</Body>
               <Strong center testID="envelope-picked">{`Envelope ${envelope.slot}: ${formatGBP(envelope.amount, { whole: true })}`}</Strong>
               <Button
                 title={`Stack ${formatGBP(envelope.amount, { whole: true })}`}

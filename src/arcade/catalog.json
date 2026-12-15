@@ -5,14 +5,14 @@
   "currency": {
     "name": "Coins",
     "one": "coin",
-    "emoji": "🪙"
+    "emoji": "💰"
   },
   "unlocks": "savings-vault decorations and bonus challenge progress",
   "games": [
     {
       "id": "coin-stack",
       "name": "Coin Stack",
-      "emoji": "🪙",
+      "emoji": "💰",
       "mechanic": "stack",
       "tier": "free",
       "how": "Tap to drop each coin on the tower. Line them up to keep the stack wide.",
@@ -20,8 +20,8 @@
       "seconds": 45,
       "flagship": true,
       "pack": {
-        "file": "stackup/coin-stack.950f193923.json",
-        "sha256": "950f19392325aa25184c9735ac83ba3f091cc865319d54dc49f276b65cbb1317",
+        "file": "stackup/coin-stack.3ced01d5bb.json",
+        "sha256": "3ced01d5bbc25f5329ed372fd7545bf991099dc05bacbd344903381d436aa059",
         "bytes": 110
       }
     },
@@ -35,8 +35,8 @@
       "teaches": "Little leaks (impulse buys, avoidable interest) quietly drain your money.",
       "seconds": 45,
       "pack": {
-        "file": "stackup/cash-catcher.b4a4817a31.json",
-        "sha256": "b4a4817a316c5bf54c880b90e4f38b4f9b9b611fd43d1e2351a1c37effd2773c",
+        "file": "stackup/cash-catcher.3f7bdf55f9.json",
+        "sha256": "3f7bdf55f9ccced8d2b8188e9ce051e05d43ef1ea3645d4eb49f24c72f481161",
         "bytes": 374
       }
     },
