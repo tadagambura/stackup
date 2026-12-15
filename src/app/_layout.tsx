@@ -2,12 +2,13 @@ import { ArchivoBlack_400Regular, useFonts } from '@expo-google-fonts/archivo-bl
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { prefsStore } from '@/kit/prefs';
 import { KitRoot } from '@/kit/Root';
 import { useTheme } from '@/kit/theme';
 import { brand } from '@/brand';
-import { StackUpIntro } from '@/components/StackUpIntro';
+import { CoinStack } from '@/components/Coins';
+import { FirstRun } from '@/kit/Intro';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 const usePrefs = prefsStore('stackup', 8);
@@ -17,17 +18,26 @@ function Shell() {
   const onboarded = usePrefs((s) => s.onboarded);
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="challenge/[id]" options={{ headerShown: true, title: '', headerTintColor: c.text, headerStyle: { backgroundColor: c.bg }, headerShadowVisible: false }} />
-        <Stack.Screen name="challenge/new" options={{ headerShown: true, title: 'New challenge', headerTintColor: c.text, headerStyle: { backgroundColor: c.bg }, headerShadowVisible: false }} />
-        <Stack.Screen name="money" options={{ headerShown: true, title: 'Payday and bills', headerTintColor: c.text, headerStyle: { backgroundColor: c.bg }, headerShadowVisible: false }} />
-      </Stack>
-      {!onboarded ? (
-        <View style={StyleSheet.absoluteFill}>
-          <StackUpIntro onDone={() => usePrefs.getState().setOnboarded()} />
-        </View>
-      ) : null}
+      <FirstRun
+        show={!onboarded}
+        onDone={() => usePrefs.getState().setOnboarded()}
+        start="/challenge/new"
+        title="Stack it up"
+        body="Pick a savings challenge and stack money in one tap. Small amounts, real progress."
+        art={<CoinStack progress={0.6} size={160} />}
+        points={[
+          { emoji: '📅', text: "Add your payday and bills later to see what's safe to spend each day." },
+          { emoji: '🔒', text: 'No bank login and no account. We never see your numbers.' },
+        ]}
+        cta="Pick a challenge"
+      >
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="challenge/[id]" options={{ headerShown: true, title: '', headerTintColor: c.text, headerStyle: { backgroundColor: c.bg }, headerShadowVisible: false }} />
+          <Stack.Screen name="challenge/new" options={{ headerShown: true, title: 'New challenge', headerTintColor: c.text, headerStyle: { backgroundColor: c.bg }, headerShadowVisible: false }} />
+          <Stack.Screen name="money" options={{ headerShown: true, title: 'Payday and bills', headerTintColor: c.text, headerStyle: { backgroundColor: c.bg }, headerShadowVisible: false }} />
+        </Stack>
+      </FirstRun>
     </View>
   );
 }

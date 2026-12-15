@@ -3,9 +3,7 @@ import lessons from '../src/content/lessons.json';
 
 async function finishIntro(page: Page) {
   await expect(page.getByTestId('intro')).toBeVisible();
-  await page.getByTestId('intro-next').click();
-  await page.getByTestId('intro-next').click();
-  await page.getByTestId('intro-next').click();
+  await page.getByTestId('intro-skip').click();
   await expect(page.getByTestId('today')).toBeVisible();
 }
 

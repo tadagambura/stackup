@@ -66,7 +66,7 @@ export default function Learn() {
         <H2>{lesson.title}</H2>
         <Body>{lesson.body}</Body>
         <Pressable accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(lesson.source.url)}>
-          <Muted color={c.primary}>{`Source: ${lesson.source.name} · checked ${formatDay(pack.checked)} ↗`}</Muted>
+          <Muted color={c.link}>{`Source: ${lesson.source.name} · checked ${formatDay(pack.checked)} ↗`}</Muted>
         </Pressable>
       </Card>
 
